@@ -12,14 +12,22 @@ spec:
       labels:
         app: mosquitto
     spec:
+      securityContext:            # Pod-level (PodSecurityContext)
+        runAsNonRoot: true
+        runAsUser: 1883
+        runAsGroup: 1883
+        fsGroup: 1883
+        seccompProfile:
+          type: RuntimeDefault
       containers:
       - name: mosquitto
-        image: eclipse-mosquitto
+        image: eclipse-mosquitto:2.0
+        args: ["/usr/sbin/mosquitto", "-c", "/etc/mosquitto/mosquitto.conf"]
         ports:
         - containerPort: 1883
         - containerPort: 9001
         volumeMounts:
-        - mountPath: /mosquitto/config/mosquitto.conf
+        - mountPath: /etc/mosquitto/mosquitto.conf
           subPath: mosquitto.conf
           name: config
       volumes:

@@ -21,6 +21,9 @@ spec:
       - name: environment-database
         image: timescale/timescaledb:latest-pg16
         imagePullPolicy: IfNotPresent
+        securityContext:
+          appArmorProfile:
+            type: Unconfined
         env:
         - name: POSTGRES_USER
           valueFrom:

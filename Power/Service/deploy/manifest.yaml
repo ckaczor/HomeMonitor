@@ -23,6 +23,9 @@ spec:
         terminationMessagePath: "/dev/termination-log"
         terminationMessagePolicy: File
         imagePullPolicy: IfNotPresent
+        securityContext:
+          appArmorProfile:
+            type: Unconfined
         env:
         - name: SA_PASSWORD
           valueFrom:
